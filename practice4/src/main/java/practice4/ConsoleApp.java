@@ -1,0 +1,135 @@
+package practice4;
+
+import java.util.*;
+public class ConsoleApp {
+    private final List<BmiMeasurement> history = new ArrayList<>();
+
+    public void printMenu() {
+        System.out.println("Главное меню:");
+        System.out.println("1. Выполнить расчёт");
+        System.out.println("2. Информация о программе");
+        System.out.println("3. Информация о разработчике");
+        System.out.println("4. Выход");
+        System.out.println("5. История измерений");
+        System.out.println("6. Площадь прямоугольника");
+        System.out.print("Выберите пункт меню: ");
+    }
+
+    public void showProgramInfo() {
+        System.out.println("\n--- Информация о программе ---");
+        System.out.println("Данная программа рассчитывает ИМТ (индекс массы тела).");
+        System.out.println("Формула расчёта: ИМТ = вес (кг) / (рост (м))^2");
+    }
+
+    public void showDeveloperInfo() {
+        System.out.println("\n--- Информация о разработчике ---");
+        System.out.println("Разработчица: Давлетшина Юлия");
+    }
+
+    public Double readPositiveDouble(Scanner scanner, String prompt, String errorNonPositive) {
+        System.out.print(prompt);
+        while (true) {
+            if (!scanner.hasNextLine()) return null;
+            String input = scanner.nextLine().trim();
+
+            if (input.equalsIgnoreCase("выход") || input.equalsIgnoreCase("exit")) {
+                return null;
+            }
+
+            try {
+                double value = Double.parseDouble(input.replace(',', '.'));
+                if (!Double.isFinite(value) || value <= 0) {
+                    System.out.println(errorNonPositive);
+                    System.out.print("Повторите ввод или введите команду выхода ('выход'): ");
+                    continue;
+                }
+                return value;
+            } catch (NumberFormatException e) {
+                System.out.println("Ошибка: некорректный ввод, ожидается число!");
+                System.out.print("Повторите ввод или введите команду выхода ('выход'): ");
+            }
+        }
+    }
+
+    public double[] readParameters(Scanner scanner, String unitLabel) {
+        Double mass = readPositiveDouble(scanner, "Введите вес в кг: ", "Вес должен быть положительным.");
+        if (mass == null) return null;
+        Double height = readPositiveDouble(scanner, "Введите рост (" + unitLabel + "): ", "Рост должен быть положительным.");
+        return height == null ? null : new double[] {mass, height};
+    }
+
+    public void printResult(double result) {
+        System.out.println("Ваш ИМТ составляет: " + result);
+    }
+
+    public void performCalculation(Scanner scanner) {
+        System.out.print("Единицы роста (1 — метры, 2 — сантиметры): ");
+        if (!scanner.hasNextLine()) return;
+        String unit = scanner.nextLine().trim();
+        if (!unit.equals("1") && !unit.equals("2")) {
+            System.out.println("Расчёт отменён. Выберите 1 или 2 для единиц роста.");
+            return;
+        }
+        
+        double[] parameters = readParameters(scanner, unit.equals("1") ? "м" : "см");
+        if (parameters == null) {
+            System.out.println("Расчёт отменён. Возврат в главное меню.");
+            return;
+        }
+        BmiMeasurement measurement = unit.equals("1")
+                ? new MetreMeasurement(parameters[0], parameters[1])
+                : new CentimetreMeasurement(parameters[0], parameters[1]);
+        history.add(measurement);
+        printResult(measurement.calculate());
+    }
+
+    private void showSurfaceArea(Scanner scanner) {
+        Double length = readPositiveDouble(scanner, "Длина в метрах: ", "Длина должна быть положительной.");
+        if (length == null) return;
+        Double width = readPositiveDouble(scanner, "Ширина в метрах: ", "Ширина должна быть положительной.");
+        if (width == null) return;
+        SurfaceMeasurement surface = new SurfaceMeasurement(length, width);
+        System.out.println("Площадь: " + surface.calculate() + " м²");
+    }
+
+    public void run() {
+        Scanner scanner = new Scanner(System.in);
+        boolean isRunning = true;
+
+        System.out.println("Данная программа рассчитывает ИМТ (индекс массы тела)\n");
+
+        while (isRunning) {
+            printMenu();
+            if (!scanner.hasNextLine()) break;
+            String choice = scanner.nextLine().trim();
+
+            switch (choice) {
+                case "1":
+                    performCalculation(scanner);
+                    break;
+                case "6":
+                    showSurfaceArea(scanner);
+                    break;
+                case "2":
+                    showProgramInfo();
+                    break;
+                case "3":
+                    showDeveloperInfo();
+                    break;
+                case "5":
+                    history.forEach(System.out::println);
+                    break;
+                case "4":
+                case "выход":
+                case "exit":
+                    System.out.println("Выход из программы. До свидания!");
+                    isRunning = false;
+                    break;
+                default:
+                    System.out.println("Ошибка: неверный пункт меню! Повторите ввод или выберите 4 для выхода.");
+                    break;
+            }
+            System.out.println();
+        }
+    }
+}
