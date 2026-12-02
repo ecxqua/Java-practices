@@ -1,5 +1,6 @@
 package practice4;
 
+// Практическая работа 4, задание 2
 public class TrainTicket extends Ticket {
     private int carriage;
     private boolean hasLinen;

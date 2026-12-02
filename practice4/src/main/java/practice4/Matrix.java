@@ -1,5 +1,6 @@
 package practice4;
 
+// Практическая работа 4, задание 1
 public class Matrix {
     private double[][] data;
 
@@ -10,6 +11,7 @@ public class Matrix {
         this.data = new double[rows][cols];
     }
 
+    // запись значения по индексам
     public void set(int row, int col, double value) {
         if (row < 0 || row >= data.length || col < 0 || col >= data[0].length) {
             throw new IllegalArgumentException("Недопустимый индекс");

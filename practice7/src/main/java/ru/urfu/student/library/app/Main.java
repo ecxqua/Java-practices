@@ -5,6 +5,7 @@ import ru.urfu.student.library.exception.InvalidYearException;
 import ru.urfu.student.library.model.Book;
 import ru.urfu.student.library.service.LibraryService;
 
+// Практическая работа 7: пакеты и свои исключения
 public class Main {
     public static void main(String[] args) {
         LibraryService service = new LibraryService();

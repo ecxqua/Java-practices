@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+// Практическая работа 5: абстрактные классы и Comparable
 public class Main {
     public static void main(String[] args) {
         List<LibraryItem> items = new ArrayList<>();

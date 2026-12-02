@@ -1,5 +1,6 @@
 package practice4;
 
+// Практическая работа 4, задание 3
 public class Book extends LibraryItem {
     private String author;
     private int pages;

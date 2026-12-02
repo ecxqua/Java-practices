@@ -5,6 +5,7 @@ import ru.urfu.student.library.service.CsvStorage;
 
 import java.util.List;
 
+// Практическая работа 8: сохранение и загрузка в CSV
 public class Main {
     public static void main(String[] args) {
         CsvStorage storage = new CsvStorage("books.csv");

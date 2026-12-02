@@ -2,6 +2,7 @@ package practice4;
 
 import java.util.Objects;
 
+// Практическая работа 4, задание 3 (своя предметная область)
 public class LibraryItem {
     private String title;
     private int year;

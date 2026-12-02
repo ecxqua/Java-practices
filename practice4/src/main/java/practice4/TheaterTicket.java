@@ -1,5 +1,6 @@
 package practice4;
 
+// Практическая работа 4, задание 2
 public class TheaterTicket extends Ticket {
     private String seat;
     private double serviceFee;

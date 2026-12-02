@@ -2,6 +2,7 @@ package practice4;
 
 import java.util.Objects;
 
+// Практическая работа 4, задание 2 и 4 (базовый класс)
 public class Ticket {
     private String number;
     private String passengerName;

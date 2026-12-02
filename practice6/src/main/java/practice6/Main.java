@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+// Практическая работа 6: enum, switch и record
 public class Main {
     public static void main(String[] args) {
         Author a1 = new Author("Толстой Л.Н.", 1828);
