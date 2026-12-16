@@ -3,36 +3,36 @@ package ru.urfu.student.bmi.model;
 import java.util.Objects;
 
 public final class SurfaceMeasurement extends Measurement {
-    private final double lengthMetres;
-    private final double widthMetres;
+    private final double radiusMetres;
+    private final double heightMetres;
 
-    public SurfaceMeasurement(double lengthMetres, double widthMetres) {
-        if (!Double.isFinite(lengthMetres) || !Double.isFinite(widthMetres)
-                || lengthMetres <= 0 || widthMetres <= 0) {
-            throw new IllegalArgumentException("Длина и ширина должны быть конечными положительными числами.");
+    public SurfaceMeasurement(double radiusMetres, double heightMetres) {
+        if (!Double.isFinite(radiusMetres) || !Double.isFinite(heightMetres)
+                || radiusMetres <= 0 || heightMetres <= 0) {
+            throw new IllegalArgumentException("Радиус и высота должны быть конечными положительными числами.");
         }
-        this.lengthMetres = lengthMetres;
-        this.widthMetres = widthMetres;
+        this.radiusMetres = radiusMetres;
+        this.heightMetres = heightMetres;
     }
 
     @Override
     public double calculate() {
-        return lengthMetres * widthMetres;
+        return 2 * Math.PI * radiusMetres * (radiusMetres + heightMetres);
     }
 
     @Override
     public boolean equals(Object other) {
         return other instanceof SurfaceMeasurement surface
-                && lengthMetres == surface.lengthMetres && widthMetres == surface.widthMetres;
+                && radiusMetres == surface.radiusMetres && heightMetres == surface.heightMetres;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(lengthMetres, widthMetres);
+        return Objects.hash(radiusMetres, heightMetres);
     }
 
     @Override
     public String toString() {
-        return "Прямоугольник " + lengthMetres + " × " + widthMetres + " м";
+        return "Цилиндр: радиус " + radiusMetres + " м, высота " + heightMetres + " м";
     }
 }

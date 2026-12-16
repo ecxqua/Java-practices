@@ -48,7 +48,7 @@ public class Main {
         }
         System.out.println("Общая стоимость всех билетов: " + totalRevenue);
 
-        // Задание 3. Расчёт ИМТ и площади через общий тип Measurement.
+        // Задание 3. Расчёт ИМТ и площади поверхности цилиндра через общий тип Measurement.
         Measurement first = new BmiMeasurement(70, 1.75);
         Measurement[] measurements = {first, new SurfaceMeasurement(2, 3)};
         for (Measurement measurement : measurements) {
