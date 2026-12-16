@@ -4,6 +4,7 @@ import java.util.*;
 import ru.urfu.student.bmi.exception.InvalidMeasurementException;
 import ru.urfu.student.bmi.exception.EmptyHistoryException;
 import ru.urfu.student.bmi.model.BmiMeasurement;
+import ru.urfu.student.bmi.model.Measurement;
 import ru.urfu.student.bmi.model.RectangularPrismSurfaceMeasurement;
 import ru.urfu.student.bmi.model.HeightUnit;
 import ru.urfu.student.bmi.model.Entry;
@@ -67,8 +68,8 @@ public class ConsoleApp {
         return height == null ? null : new double[] {mass, height};
     }
 
-    public void printResult(double result) {
-        System.out.println("Ваш ИМТ составляет: " + result);
+    private void printResult(Measurement measurement, String label, String unit) {
+        System.out.println(label + measurement.calculate() + unit);
     }
 
     public void performCalculation(Scanner scanner) {
@@ -88,7 +89,7 @@ public class ConsoleApp {
         Entry entry = new Entry(heightUnit, parameters[0], parameters[1]);
         BmiMeasurement measurement = entry.measurement();
         history.add(entry);
-        printResult(measurement.calculate());
+        printResult(measurement, "Ваш ИМТ составляет: ", "");
     }
 
     private void showSurfaceArea(Scanner scanner) {
@@ -99,7 +100,7 @@ public class ConsoleApp {
         Double height = readPositiveDouble(scanner, "Высота в метрах: ", "Высота должна быть положительной.");
         if (height == null) return;
         RectangularPrismSurfaceMeasurement surface = new RectangularPrismSurfaceMeasurement(length, width, height);
-        System.out.println("Площадь поверхности: " + surface.calculate() + " м²");
+        printResult(surface, "Площадь поверхности: ", " м²");
     }
 
     public void run() {

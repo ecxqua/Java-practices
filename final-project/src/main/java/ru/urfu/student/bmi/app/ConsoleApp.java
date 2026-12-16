@@ -1,9 +1,10 @@
 package ru.urfu.student.bmi.app;
 
-import java.util.*;
+import java.util.Scanner;
 import java.io.IOException;
 import ru.urfu.student.bmi.exception.EmptyHistoryException;
 import ru.urfu.student.bmi.model.BmiMeasurement;
+import ru.urfu.student.bmi.model.Measurement;
 import ru.urfu.student.bmi.model.RectangularPrismSurfaceMeasurement;
 import ru.urfu.student.bmi.model.HeightUnit;
 import ru.urfu.student.bmi.model.Entry;
@@ -32,7 +33,7 @@ public class ConsoleApp {
 
     public void showProgramInfo() {
         System.out.println("\n--- Информация о программе ---");
-        System.out.println("Данная программа рассчитывает ИМТ (индекс массы тела).");
+        System.out.println("Программа рассчитывает ИМТ и площадь поверхности прямоугольного параллелепипеда.");
         System.out.println("Формула расчёта: ИМТ = вес (кг) / (рост (м))^2");
     }
 
@@ -41,8 +42,8 @@ public class ConsoleApp {
         System.out.println("Разработчица: Давлетшина Юлия");
     }
 
-    public void printResult(double result) {
-        System.out.println("Ваш ИМТ составляет: " + result);
+    private void printResult(Measurement measurement, String label, String unit) {
+        System.out.println(label + measurement.calculate() + unit);
     }
 
     public void performCalculation(Scanner scanner) throws IOException {
@@ -62,7 +63,7 @@ public class ConsoleApp {
         Entry entry = new Entry(heightUnit, parameters[0], parameters[1]);
         BmiMeasurement measurement = entry.measurement();
         storage.saveWith(history, entry);
-        printResult(measurement.calculate());
+        printResult(measurement, "Ваш ИМТ составляет: ", "");
     }
 
     private void showSurfaceArea(Scanner scanner) {
@@ -73,58 +74,45 @@ public class ConsoleApp {
         Double height = MeasurementInput.readPositiveDouble(scanner, "Высота в метрах: ", "Высота должна быть положительной.");
         if (height == null) return;
         RectangularPrismSurfaceMeasurement surface = new RectangularPrismSurfaceMeasurement(length, width, height);
-        System.out.println("Площадь поверхности: " + surface.calculate() + " м²");
+        printResult(surface, "Площадь поверхности: ", " м²");
+    }
+
+    private void showHistory() {
+        try {
+            history.sorted().forEach(entry -> System.out.println(entry.measurement()));
+        } catch (EmptyHistoryException ex) {
+            System.out.println(ex.getMessage());
+        }
+    }
+
+    private boolean handleCommand(String choice, Scanner scanner) {
+        switch (choice) {
+            case "1" -> {
+                try {
+                    performCalculation(scanner);
+                } catch (IOException ex) {
+                    System.out.println("Ошибка сохранения: " + ex.getMessage());
+                }
+            }
+            case "2" -> showProgramInfo();
+            case "3" -> showDeveloperInfo();
+            case "4", "выход", "exit" -> {
+                System.out.println("Выход из программы. До свидания!");
+                return false;
+            }
+            case "5" -> showHistory();
+            case "6" -> showSurfaceArea(scanner);
+            default -> System.out.println("Ошибка: неверный пункт меню! Повторите ввод или выберите 4 для выхода.");
+        }
+        return true;
     }
 
     public void run() {
         Scanner scanner = new Scanner(System.in);
-        boolean isRunning = true;
-
-        System.out.println("Данная программа рассчитывает ИМТ (индекс массы тела)\n");
-
-        while (isRunning) {
+        System.out.println("Калькулятор ИМТ и площади поверхности");
+        while (true) {
             printMenu();
-            String choice;
-            try {
-                choice = scanner.nextLine().trim();
-            } catch (NoSuchElementException ex) {
-                break;
-            }
-
-            switch (choice) {
-                case "1":
-                    try {
-                        performCalculation(scanner);
-                    } catch (IOException ex) {
-                        System.out.println("Ошибка сохранения: " + ex.getMessage());
-                    }
-                    break;
-                case "6":
-                    showSurfaceArea(scanner);
-                    break;
-                case "2":
-                    showProgramInfo();
-                    break;
-                case "3":
-                    showDeveloperInfo();
-                    break;
-                case "5":
-                    try {
-                        history.sorted().forEach(entry -> System.out.println(entry.measurement()));
-                    } catch (EmptyHistoryException ex) {
-                        System.out.println(ex.getMessage());
-                    }
-                    break;
-                case "4":
-                case "выход":
-                case "exit":
-                    System.out.println("Выход из программы. До свидания!");
-                    isRunning = false;
-                    break;
-                default:
-                    System.out.println("Ошибка: неверный пункт меню! Повторите ввод или выберите 4 для выхода.");
-                    break;
-            }
+            if (!scanner.hasNextLine() || !handleCommand(scanner.nextLine().trim(), scanner)) return;
             System.out.println();
         }
     }
