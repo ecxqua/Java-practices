@@ -1,5 +1,7 @@
 package practice4;
 
+import practice4.measurement.BmiMeasurement;
+import practice4.measurement.SurfaceMeasurement;
 import java.util.*;
 public class ConsoleApp {
     private final List<BmiMeasurement> history = new ArrayList<>();
@@ -51,10 +53,10 @@ public class ConsoleApp {
         }
     }
 
-    public double[] readParameters(Scanner scanner, String unitLabel) {
+    public double[] readParameters(Scanner scanner) {
         Double mass = readPositiveDouble(scanner, "Введите вес в кг: ", "Вес должен быть положительным.");
         if (mass == null) return null;
-        Double height = readPositiveDouble(scanner, "Введите рост (" + unitLabel + "): ", "Рост должен быть положительным.");
+        Double height = readPositiveDouble(scanner, "Введите рост (м): ", "Рост должен быть положительным.");
         return height == null ? null : new double[] {mass, height};
     }
 
@@ -63,22 +65,12 @@ public class ConsoleApp {
     }
 
     public void performCalculation(Scanner scanner) {
-        System.out.print("Единицы роста (1 — метры, 2 — сантиметры): ");
-        if (!scanner.hasNextLine()) return;
-        String unit = scanner.nextLine().trim();
-        if (!unit.equals("1") && !unit.equals("2")) {
-            System.out.println("Расчёт отменён. Выберите 1 или 2 для единиц роста.");
-            return;
-        }
-        
-        double[] parameters = readParameters(scanner, unit.equals("1") ? "м" : "см");
+        double[] parameters = readParameters(scanner);
         if (parameters == null) {
             System.out.println("Расчёт отменён. Возврат в главное меню.");
             return;
         }
-        BmiMeasurement measurement = unit.equals("1")
-                ? new MetreMeasurement(parameters[0], parameters[1])
-                : new CentimetreMeasurement(parameters[0], parameters[1]);
+        BmiMeasurement measurement = new BmiMeasurement(parameters[0], parameters[1]);
         history.add(measurement);
         printResult(measurement.calculate());
     }

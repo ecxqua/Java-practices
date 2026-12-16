@@ -1,5 +1,8 @@
 package practice4;
 
+import practice4.measurement.BmiMeasurement;
+import practice4.measurement.Measurement;
+import practice4.measurement.SurfaceMeasurement;
 public class Main {
     public static void main(String[] args) {
         System.out.println("=== Задание 1: Matrix ===");
@@ -45,13 +48,13 @@ public class Main {
         }
         System.out.println("Общая стоимость всех билетов: " + totalRevenue);
 
-        // Задание 3. Измерения хранят рост в метрах или сантиметрах.
-        Measurement first = new MetreMeasurement(70, 1.75);
-        Measurement[] measurements = {first, new CentimetreMeasurement(70, 175), new SurfaceMeasurement(2, 3)};
+        // Задание 3. Расчёт ИМТ и площади через общий тип Measurement.
+        Measurement first = new BmiMeasurement(70, 1.75);
+        Measurement[] measurements = {first, new SurfaceMeasurement(2, 3)};
         for (Measurement measurement : measurements) {
             System.out.println(measurement + " | Результат: " + measurement.calculate());
         }
-        Measurement copy = new MetreMeasurement(70, 1.75);
+        Measurement copy = new BmiMeasurement(70, 1.75);
         System.out.println("Равны: " + first.equals(copy)
                 + ", совпадают хеши: " + (first.hashCode() == copy.hashCode()));
         new ConsoleApp().run();

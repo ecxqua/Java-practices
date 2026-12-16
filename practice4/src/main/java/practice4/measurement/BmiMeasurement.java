@@ -1,8 +1,8 @@
-package practice4;
+package practice4.measurement;
 
 import java.util.Objects;
 
-public class BmiMeasurement extends Measurement {
+public final class BmiMeasurement extends Measurement {
     private final double massKg;
     private final double height;
 

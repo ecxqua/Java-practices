@@ -1,4 +1,4 @@
-package practice4;
+package practice4.measurement;
 
 import java.util.Objects;
 
