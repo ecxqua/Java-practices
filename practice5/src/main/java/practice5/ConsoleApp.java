@@ -11,7 +11,7 @@ public class ConsoleApp {
         System.out.println("3. Информация о разработчике");
         System.out.println("4. Выход");
         System.out.println("5. История измерений по возрастанию ИМТ");
-        System.out.println("6. Полная площадь поверхности цилиндра");
+        System.out.println("6. Площадь поверхности прямоугольного параллелепипеда");
         System.out.print("Выберите пункт меню: ");
     }
 
@@ -51,10 +51,10 @@ public class ConsoleApp {
         }
     }
 
-    public double[] readParameters(Scanner scanner, String unitLabel) {
+    public double[] readParameters(Scanner scanner) {
         Double mass = readPositiveDouble(scanner, "Введите вес в кг: ", "Вес должен быть положительным.");
         if (mass == null) return null;
-        Double height = readPositiveDouble(scanner, "Введите рост (" + unitLabel + "): ", "Рост должен быть положительным.");
+        Double height = readPositiveDouble(scanner, "Введите рост (м): ", "Рост должен быть положительным.");
         return height == null ? null : new double[] {mass, height};
     }
 
@@ -63,33 +63,25 @@ public class ConsoleApp {
     }
 
     public void performCalculation(Scanner scanner) {
-        System.out.print("Единицы роста (1 — метры, 2 — сантиметры): ");
-        if (!scanner.hasNextLine()) return;
-        String unit = scanner.nextLine().trim();
-        if (!unit.equals("1") && !unit.equals("2")) {
-            System.out.println("Расчёт отменён. Выберите 1 или 2 для единиц роста.");
-            return;
-        }
-        
-        double[] parameters = readParameters(scanner, unit.equals("1") ? "м" : "см");
+        double[] parameters = readParameters(scanner);
         if (parameters == null) {
             System.out.println("Расчёт отменён. Возврат в главное меню.");
             return;
         }
-        BmiMeasurement measurement = unit.equals("1")
-                ? new MetreMeasurement(parameters[0], parameters[1])
-                : new CentimetreMeasurement(parameters[0], parameters[1]);
+        BmiMeasurement measurement = new BmiMeasurement(parameters[0], parameters[1]);
         history.add(measurement);
         printResult(measurement.calculate());
     }
 
     private void showSurfaceArea(Scanner scanner) {
-        Double radius = readPositiveDouble(scanner, "Радиус основания в метрах: ", "Радиус должен быть положительным.");
-        if (radius == null) return;
+        Double length = readPositiveDouble(scanner, "Длина в метрах: ", "Длина должна быть положительной.");
+        if (length == null) return;
+        Double width = readPositiveDouble(scanner, "Ширина в метрах: ", "Ширина должна быть положительной.");
+        if (width == null) return;
         Double height = readPositiveDouble(scanner, "Высота в метрах: ", "Высота должна быть положительной.");
         if (height == null) return;
-        SurfaceMeasurement surface = new SurfaceMeasurement(radius, height);
-        System.out.println("Полная площадь поверхности цилиндра: " + surface.calculate() + " м²");
+        RectangularPrismSurfaceMeasurement surface = new RectangularPrismSurfaceMeasurement(length, width, height);
+        System.out.println("Площадь поверхности: " + surface.calculate() + " м²");
     }
 
     public void run() {

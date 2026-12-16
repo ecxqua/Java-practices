@@ -11,7 +11,7 @@ public class ConsoleApp {
         System.out.println("3. Информация о разработчике");
         System.out.println("4. Выход");
         System.out.println("5. История измерений по возрастанию ИМТ");
-        System.out.println("6. Полная площадь поверхности цилиндра");
+        System.out.println("6. Площадь поверхности прямоугольного параллелепипеда");
         System.out.print("Выберите пункт меню: ");
     }
 
@@ -83,12 +83,14 @@ public class ConsoleApp {
     }
 
     private void showSurfaceArea(Scanner scanner) {
-        Double radius = readPositiveDouble(scanner, "Радиус основания в метрах: ", "Радиус должен быть положительным.");
-        if (radius == null) return;
+        Double length = readPositiveDouble(scanner, "Длина в метрах: ", "Длина должна быть положительной.");
+        if (length == null) return;
+        Double width = readPositiveDouble(scanner, "Ширина в метрах: ", "Ширина должна быть положительной.");
+        if (width == null) return;
         Double height = readPositiveDouble(scanner, "Высота в метрах: ", "Высота должна быть положительной.");
         if (height == null) return;
-        SurfaceMeasurement surface = new SurfaceMeasurement(radius, height);
-        System.out.println("Полная площадь поверхности цилиндра: " + surface.calculate() + " м²");
+        RectangularPrismSurfaceMeasurement surface = new RectangularPrismSurfaceMeasurement(length, width, height);
+        System.out.println("Площадь поверхности: " + surface.calculate() + " м²");
     }
 
     public void run() {

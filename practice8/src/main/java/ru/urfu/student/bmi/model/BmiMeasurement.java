@@ -3,7 +3,7 @@ package ru.urfu.student.bmi.model;
 import java.util.Objects;
 import ru.urfu.student.bmi.exception.InvalidMeasurementException;
 
-public class BmiMeasurement extends Measurement implements Comparable<BmiMeasurement> {
+public final class BmiMeasurement extends Measurement implements Comparable<BmiMeasurement> {
     private final double massKg;
     private final double height;
 

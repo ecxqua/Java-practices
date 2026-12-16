@@ -1,8 +1,9 @@
 package practice4;
 
-import practice4.measurement.BmiMeasurement;
-import practice4.measurement.Measurement;
-import practice4.measurement.SurfaceMeasurement;
+import practice4.zadanie3.BmiMeasurement;
+import practice4.zadanie3.Measurement;
+import practice4.zadanie3.RectangularPrismSurfaceMeasurement;
+
 public class Main {
     public static void main(String[] args) {
         System.out.println("=== Задание 1: Matrix ===");
@@ -48,9 +49,9 @@ public class Main {
         }
         System.out.println("Общая стоимость всех билетов: " + totalRevenue);
 
-        // Задание 3. Расчёт ИМТ и площади поверхности цилиндра через общий тип Measurement.
+        // Задание 3. ИМТ и площадь поверхности через общий тип Measurement.
         Measurement first = new BmiMeasurement(70, 1.75);
-        Measurement[] measurements = {first, new SurfaceMeasurement(2, 3)};
+        Measurement[] measurements = {first, new RectangularPrismSurfaceMeasurement(2, 3, 4)};
         for (Measurement measurement : measurements) {
             System.out.println(measurement + " | Результат: " + measurement.calculate());
         }

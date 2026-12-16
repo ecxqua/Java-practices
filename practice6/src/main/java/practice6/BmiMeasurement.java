@@ -2,7 +2,7 @@ package practice6;
 
 import java.util.Objects;
 
-public class BmiMeasurement extends Measurement implements Comparable<BmiMeasurement> {
+public final class BmiMeasurement extends Measurement implements Comparable<BmiMeasurement> {
     private final double massKg;
     private final double height;
 
