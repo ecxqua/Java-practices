@@ -2,7 +2,8 @@ package ru.urfu.student.bmi.model;
 
 import java.util.Objects;
 
-public final class RectangularPrismSurfaceMeasurement extends Measurement {
+public final class RectangularPrismSurfaceMeasurement extends Measurement
+        implements Comparable<RectangularPrismSurfaceMeasurement> {
     private final double lengthMetres;
     private final double widthMetres;
     private final double heightMetres;
@@ -15,6 +16,15 @@ public final class RectangularPrismSurfaceMeasurement extends Measurement {
         this.lengthMetres = lengthMetres;
         this.widthMetres = widthMetres;
         this.heightMetres = heightMetres;
+    }
+
+    public double lengthMetres() { return lengthMetres; }
+    public double widthMetres() { return widthMetres; }
+    public double heightMetres() { return heightMetres; }
+
+    @Override
+    public int compareTo(RectangularPrismSurfaceMeasurement other) {
+        return Double.compare(calculate(), other.calculate());
     }
 
     @Override

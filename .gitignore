@@ -2,3 +2,5 @@ target/
 .idea/
 *.iml
 .vscode/
+final-project/measurements.csv
+final-project/surfaces.csv

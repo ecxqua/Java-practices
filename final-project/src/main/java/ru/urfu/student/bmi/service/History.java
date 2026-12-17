@@ -1,18 +1,27 @@
 package ru.urfu.student.bmi.service;
 
-import java.util.ArrayList;
+import java.io.IOException;
 import java.util.List;
 import java.util.Objects;
-import ru.urfu.student.bmi.model.Entry;
 import ru.urfu.student.bmi.exception.EmptyHistoryException;
+import ru.urfu.student.bmi.io.CsvStorage;
 
-public class History {
-    private final List<Entry> entries = new ArrayList<>();
+public class History<T extends Comparable<T>> {
+    private final List<T> entries;
+    private final CsvStorage<T> storage;
 
-    public void add(Entry entry) { entries.add(Objects.requireNonNull(entry, "Запись истории обязательна")); }
-    public List<Entry> entries() { return List.copyOf(entries); }
+    public History(CsvStorage<T> storage) throws IOException {
+        this.storage = storage;
+        this.entries = storage.load();
+    }
 
-    public List<Entry> sorted() throws EmptyHistoryException {
+    public void add(T entry) throws IOException {
+        Objects.requireNonNull(entry, "Запись истории обязательна");
+        storage.saveWith(entries, entry);
+        entries.add(entry);
+    }
+
+    public List<T> sorted() throws EmptyHistoryException {
         if (entries.isEmpty()) throw new EmptyHistoryException();
         return entries.stream().sorted().toList();
     }
